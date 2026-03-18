@@ -1,0 +1,18 @@
+NAME = mysh
+
+CC = epiclang
+CFLAGS = -I include
+# -Wall -Werror -Wextra
+SRC = src/main.c src/exec.c src/pipe.c include/func.c include/str_to_word_array.c src/ls.c include/strcpy.c src/process.c lib/my_strdup.c lib/my_strcmp.c src/free_return.c src/args.c lib/my_strncmp.c lib/my_strcat.c
+
+all: $(NAME)
+
+$(NAME): $(SRC)
+	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
+
+clean:
+	rm -f $(NAME)
+
+re : clean all
+
+.PHONY: all clean

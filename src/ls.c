@@ -1,0 +1,25 @@
+/*
+** EPITECH PROJECT, 2024
+** secured
+** File description:
+** secured
+*/
+
+#include "../include/my.h"
+
+int fork_exec(char *path, char **args, char **env)
+{
+    pid_t pid;
+    int status;
+
+    pid = fork();
+    if (pid == -1)
+        return 84;
+    if (pid == 0) {
+        execve(path, args, env);
+        perror(path);
+        exit(84);
+    }
+    waitpid(pid, &status, 0);
+    return WEXITSTATUS(status);
+}

@@ -26,8 +26,3 @@ int exec_line(path_t *sh)
     free_args(sh->args);
     return sh->last_status;
 }
-
-// char **parse_args(char *line)
-// {
-//     return str_to_word_array(line, ' ');
-// }

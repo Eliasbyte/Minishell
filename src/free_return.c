@@ -29,3 +29,14 @@ int return_free(void)
     free(sh.line);
     return sh.last_status;
 }
+
+int wait_and_free(int pid1, int pid2, char **s1, char **s2)
+{
+    int status;
+
+    waitpid(pid1, &status, 0);
+    waitpid(pid2, &status, 0);
+    free_args(s1);
+    free_args(s2);
+    return 0;
+}

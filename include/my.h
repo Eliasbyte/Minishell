@@ -51,5 +51,7 @@ int free_return(int last_status, char *line);
 char *my_getenv(char *name, char **env);
 int my_strncmp(char *s1, char *s2, unsigned int n);
 char *my_strcat(char *s1, char *s2);
+int wait_and_free(int pid1, int pid2, char **s1, char **s2);
+void print_arg(char **argv);
 
 #endif

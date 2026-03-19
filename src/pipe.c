@@ -51,17 +51,6 @@ int fork_second(int *pipefd, char **s2)
     return pid2;
 }
 
-static int wait_and_free(int pid1, int pid2, char **s1, char **s2)
-{
-    int status;
-
-    waitpid(pid1, &status, 0);
-    waitpid(pid2, &status, 0);
-    free_args(s1);
-    free_args(s2);
-    return 0;
-}
-
 int my_pipe(char **s1, char **s2)
 {
     int pipefd[2];
@@ -82,24 +71,3 @@ int my_pipe(char **s1, char **s2)
     close(pipefd[1]);
     return wait_and_free(pid1, pid2, s1, s2);
 }
-
-// int main(int argc, char **argv)
-// {
-//     char **s1;
-//     char **s2;
-//     int ret;
-//
-//     if (argc != 3)
-//         exit(84);
-//     s1 = parse_args(argv[1]);
-//     s2 = parse_args(argv[2]);
-//     if (!s1 || !s2) {
-//         free_args(s1);
-//         free_args(s2);
-//         exit(84);
-//     }
-//     ret = my_pipe(s1, s2);
-//     free_args(s1);
-//     free_args(s2);
-//     exit(ret);
-// }

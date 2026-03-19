@@ -21,6 +21,15 @@ char **parse_args(char *command)
     return args;
 }
 
+void print_arg(char **argv)
+{
+    while (*argv) {
+        my_putstr(*argv);
+        my_putchar('\n');
+        argv++;
+    }
+}
+
 void free_args(char **args)
 {
     if (!args)

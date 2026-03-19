@@ -6,7 +6,6 @@
 */
 
 #include "../include/my.h"
-#include <stdlib.h>
 
 int fork_exec(char *path, char **args, char **env)
 {

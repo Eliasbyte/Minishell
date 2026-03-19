@@ -14,6 +14,7 @@
     #include <unistd.h>
     #include <sys/types.h>
     #include <sys/wait.h>
+    #include <signal.h>
 
 typedef struct path_s {
     int last_status;

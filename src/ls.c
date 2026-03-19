@@ -6,6 +6,7 @@
 */
 
 #include "../include/my.h"
+#include <stdlib.h>
 
 int fork_exec(char *path, char **args, char **env)
 {
@@ -21,5 +22,12 @@ int fork_exec(char *path, char **args, char **env)
         exit(84);
     }
     waitpid(pid, &status, 0);
+    if (WIFSIGNALED(status)) {
+        write(2, "Segmentation fault", 18);
+        if (WCOREDUMP(status))
+            write(2, " (core dumped)", 14);
+        write(2, "\n", 1);
+        return 84;
+    }
     return WEXITSTATUS(status);
 }

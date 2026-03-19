@@ -93,6 +93,11 @@ char *resolve_command(char *cmd, char **env)
     char *path_env = my_getenv("PATH", env);
     char *copy;
 
+    if (cmd[0] == '/' || (cmd[0] == '.' && cmd[1] == '/')) {
+        if (access(cmd, X_OK) == 0)
+            return my_strdup(cmd);
+        return NULL;
+    }
     if (!path_env)
         return NULL;
     copy = my_strdup(path_env);

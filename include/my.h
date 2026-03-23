@@ -53,5 +53,6 @@ int my_strncmp(char *s1, char *s2, unsigned int n);
 char *my_strcat(char *s1, char *s2);
 int wait_and_free(int pid1, int pid2, char **s1, char **s2);
 void print_arg(char **argv);
+int handle_semicolon(path_t *sh, char *line);
 
 #endif

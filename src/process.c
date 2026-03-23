@@ -7,40 +7,6 @@
 
 #include "../include/my.h"
 
-int process_line(path_t *sh)
-{
-    sh->args = my_str_to_word_array(sh->line, ' ');
-    if (!sh->args || !sh->env || !sh->args[0])
-        return 0;
-    if (handle_builtin(sh)) {
-        free_args(sh->args);
-        return 0;
-    }
-    sh->path = resolve_command(sh->args[0], sh->env);
-    if (!sh->path) {
-        my_putstr(sh->args[0]);
-        my_putstr(": Command not found.\n");
-        sh->last_status = 1;
-        free_args(sh->args);
-        return 0;
-    }
-    sh->last_status = fork_exec(sh->path, sh->args, sh->env);
-    free(sh->path);
-    free_args(sh->args);
-    return 0;
-}
-
-int read_line(path_t *sh)
-{
-    my_putstr("$> ");
-    if (getline(&sh->line, &sh->len, stdin) == -1)
-        return 0;
-    if (sh->line[0] == '\n')
-        return 1;
-    sh->line[my_strlen(sh->line) - 1] = '\0';
-    return 1;
-}
-
 int handle_builtin(path_t *sh)
 {
     if (my_strcmp(sh->args[0], "cd") == 0) {
@@ -65,6 +31,21 @@ char *my_getenv(char *name, char **env)
         i++;
     }
     return NULL;
+}
+
+int handle_semicolon(path_t *sh, char *line)
+{
+    char *saveptr;
+    char *cmd = strtok_r(line, ";", &saveptr);
+
+    while (cmd) {
+        while (*cmd == ' ' || *cmd == '\t')
+            cmd++;
+        sh->line = cmd;
+        process_line(sh);
+        cmd = strtok_r(NULL, ";", &saveptr);
+    }
+    return 0;
 }
 
 static char *find_in_path(char *copy, char *cmd)

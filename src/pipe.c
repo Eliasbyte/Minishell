@@ -6,6 +6,7 @@
 */
 
 #include "../include/my.h"
+#include <unistd.h>
 
 static void first_run(int fd, char **args)
 {
@@ -49,6 +50,65 @@ int fork_second(int *pipefd, char **s2)
         sec_run(pipefd[0], s2);
     }
     return pid2;
+}
+
+static void run_left(path_t *sh, int *pipefd, char *left)
+{
+    close(pipefd[0]);
+    dup2(pipefd[1], STDOUT_FILENO);
+    close(pipefd[1]);
+    sh->line = left;
+    process_line(sh);
+    exit(sh->last_status);
+}
+
+static void run_right(path_t *sh, int *pipefd, char *right)
+{
+    close(pipefd[1]);
+    dup2(pipefd[0], STDIN_FILENO);
+    close(pipefd[0]);
+    sh->line = right;
+    process_line(sh);
+    exit(sh->last_status);
+}
+
+static void exec_pipe(path_t *sh, char *left, char *right)
+{
+    int pipefd[2];
+    pid_t pid1;
+    pid_t pid2;
+
+    pipe(pipefd);
+    pid1 = fork();
+    if (pid1 == 0)
+        run_left(sh, pipefd, left);
+    pid2 = fork();
+    if (pid2 == 0)
+        run_right(sh, pipefd, right);
+    close(pipefd[0]);
+    close(pipefd[1]);
+    waitpid(pid1, NULL, 0);
+    waitpid(pid2, NULL, 0);
+}
+
+int handle_pipe(path_t *sh, char *line)
+{
+    int i = 0;
+    char *left;
+    char *right;
+
+    while (line[i] && line[i] != '|')
+        i++;
+    if (line[i] == '|') {
+        line[i] = '\0';
+        left = line;
+        right = line + i + 1;
+        exec_pipe(sh, left, right);
+    } else {
+        sh->line = line;
+        process_line(sh);
+    }
+    return 0;
 }
 
 int my_pipe(char **s1, char **s2)

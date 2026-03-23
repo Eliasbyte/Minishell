@@ -42,7 +42,7 @@ int handle_semicolon(path_t *sh, char *line)
         while (*cmd == ' ' || *cmd == '\t')
             cmd++;
         sh->line = cmd;
-        process_line(sh);
+        handle_pipe(sh, cmd);
         cmd = strtok_r(NULL, ";", &saveptr);
     }
     return 0;

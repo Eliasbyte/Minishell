@@ -6,11 +6,13 @@
 */
 
 #include "../include/my.h"
+#include <unistd.h>
 
 
 int read_line(path_t *sh)
 {
-    my_putstr("$> ");
+    if (isatty(0))
+        my_putstr("$> ");
     if (getline(&sh->line, &sh->len, stdin) == -1)
         return 0;
     if (sh->line[0] == '\n')

@@ -11,9 +11,14 @@ all: $(NAME)
 $(NAME): $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(NAME)
 
+sanitize: CFLAGS += -g -fsanitize=address -static-libasan
+sanitize: fclean $(NAME)
+
 clean:
+
+fclean: clean
 	rm -f $(NAME)
 
-re : clean all
+re : fclean all
 
-.PHONY: all clean
+.PHONY: all sanitize clean fclean

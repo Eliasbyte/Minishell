@@ -41,10 +41,12 @@ int handle_semicolon(path_t *sh, char *line)
     while (cmd) {
         while (*cmd == ' ' || *cmd == '\t')
             cmd++;
-        sh->line = cmd;
+        sh->line = my_strdup(cmd);
+        sh->len = my_strlen(sh->line);
         handle_pipe(sh, cmd);
         cmd = strtok_r(NULL, ";", &saveptr);
     }
+    free(line);
     return 0;
 }
 

@@ -57,7 +57,7 @@ static void run_left(path_t *sh, int *pipefd, char *left)
     close(pipefd[0]);
     dup2(pipefd[1], STDOUT_FILENO);
     close(pipefd[1]);
-    sh->line = left;
+    assign_line(sh, left);
     process_line(sh);
     exit(sh->last_status);
 }
@@ -67,7 +67,7 @@ static void run_right(path_t *sh, int *pipefd, char *right)
     close(pipefd[1]);
     dup2(pipefd[0], STDIN_FILENO);
     close(pipefd[0]);
-    sh->line = right;
+    assign_line(sh, right);
     process_line(sh);
     exit(sh->last_status);
 }
@@ -105,7 +105,7 @@ int handle_pipe(path_t *sh, char *line)
         right = line + i + 1;
         exec_pipe(sh, left, right);
     } else {
-        sh->line = line;
+        assign_line(sh, line);
         process_line(sh);
     }
     return 0;

@@ -25,7 +25,7 @@ int shell_loop(path_t *sh)
             break;
         if (sh->line[0] == '\n')
             continue;
-        handle_semicolon(sh, sh->line);
+        handle_semicolon(sh);
     }
     return sh->last_status;
 }

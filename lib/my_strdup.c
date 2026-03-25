@@ -7,7 +7,7 @@
 
 #include "../include/my.h"
 
-char *my_strdup(char *src)
+char *my_strdup(char const *src)
 {
     int len = 0;
     char *dest;

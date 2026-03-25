@@ -2,9 +2,9 @@ NAME = mysh
 
 CC = epiclang
 
-CFLAGS = -I include -Wall -Werror -Wextra
+CFLAGS = -I include -Wall -g
 
-SRC = src/main.c src/exec.c src/pipe.c include/func.c include/str_to_word_array.c src/ls.c include/strcpy.c src/process.c lib/my_strdup.c lib/my_strcmp.c src/free_return.c src/args.c lib/my_strncmp.c lib/my_strcat.c src/shell.c src/line.c
+SRC = src/main.c src/exec.c src/pipe.c include/func.c include/str_to_word_array.c src/ls.c include/strcpy.c src/process.c lib/my_strdup.c lib/my_strcmp.c src/free_return.c src/args.c lib/my_strncmp.c lib/my_strcat.c src/shell.c src/line.c src/assign_line.c
 
 all: $(NAME)
 

@@ -33,16 +33,16 @@ char *my_getenv(char *name, char **env)
     return NULL;
 }
 
-int handle_semicolon(path_t *sh, char *line)
+int handle_semicolon(path_t *sh)
 {
     char *saveptr;
+    char *line = my_strdup(sh->line);
     char *cmd = strtok_r(line, ";", &saveptr);
 
     while (cmd) {
         while (*cmd == ' ' || *cmd == '\t')
             cmd++;
-        sh->line = my_strdup(cmd);
-        sh->len = my_strlen(sh->line);
+        assign_line(sh, cmd);
         handle_pipe(sh, cmd);
         cmd = strtok_r(NULL, ";", &saveptr);
     }

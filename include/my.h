@@ -42,7 +42,7 @@ int shell_loop(path_t *sh);
 char **parse_args(char *line);
 int boot_strap(int ac, char **av);
 int my_strcmp(char *s1, char *s2);
-char *my_strdup(char *src);
+char *my_strdup(char const *src);
 void free_args(char **args);
 int my_pipe(char **s1, char **s2);
 char **parse_args(char *command);
@@ -53,7 +53,8 @@ int my_strncmp(char *s1, char *s2, unsigned int n);
 char *my_strcat(char *s1, char *s2);
 int wait_and_free(int pid1, int pid2, char **s1, char **s2);
 void print_arg(char **argv);
-int handle_semicolon(path_t *sh, char *line);
+int handle_semicolon(path_t *sh);
 int handle_pipe(path_t *sh, char *line);
+void assign_line(path_t *sh, char const *line);
 
 #endif

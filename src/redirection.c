@@ -62,7 +62,7 @@ static int heredoc_read_loop(int write_fd, char *delimiter)
         if (n <= 0)
             break;
         buffer[n] = '\0';
-        if (strncmp(buffer, delimiter, strlen(delimiter)) == 0)
+        if (my_strncmp(buffer, delimiter, strlen(delimiter)) == 0)
             break;
         write(write_fd, buffer, n);
     }
@@ -118,13 +118,13 @@ int handle_redirection(char **args)
     int i = 0;
 
     while (args[i]) {
-        if (strcmp(args[i], ">") == 0)
+        if (my_strcmp(args[i], ">") == 0)
             i = handle_redirect_output(args, i);
-        if (strcmp(args[i], ">>") == 0)
+        if (my_strcmp(args[i], ">>") == 0)
             i = handle_redirect_append(args, i);
-        if (strcmp(args[i], "<") == 0)
+        if (my_strcmp(args[i], "<") == 0)
             i = handle_redirect_input(args, i);
-        if (strcmp(args[i], "<<") == 0)
+        if (my_strcmp(args[i], "<<") == 0)
             i = handle_redirect_heredoc(args, i);
         i++;
     }

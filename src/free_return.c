@@ -7,7 +7,6 @@
 
 #include "../include/my.h"
 
-
 int free_return(int last_status, char *line)
 {
     free(line);

@@ -25,6 +25,8 @@ typedef struct path_s {
     char **env;
     int ac;
     char **av;
+    int env_allocated;
+    int env_original_size;
 } path_t;
 
 char **my_str_to_word_array(const char *str, char delim);

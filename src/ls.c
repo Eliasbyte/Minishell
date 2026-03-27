@@ -7,6 +7,14 @@
 
 #include "../include/my.h"
 
+void execute_child(char *path, char **args, char **env)
+{
+    handle_redirection(args);
+    execve(path, args, env);
+    perror(path);
+    exit(84);
+}
+
 int fork_exec(char *path, char **args, char **env)
 {
     pid_t pid;
@@ -16,9 +24,7 @@ int fork_exec(char *path, char **args, char **env)
     if (pid == -1)
         return 84;
     if (pid == 0) {
-        execve(path, args, env);
-        perror(path);
-        exit(84);
+        execute_child(path, args, env);
     }
     waitpid(pid, &status, 0);
     if (WIFSIGNALED(status)) {

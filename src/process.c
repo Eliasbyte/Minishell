@@ -65,7 +65,7 @@ static int builtin_setenv(path_t *sh, char **args)
         i++;
     new_env = copy_env(sh->env, i);
     update_env(sh, new_env, new_var, i);
-    return 0;
+    return 1;
 }
 
 int handle_builtin(path_t *sh)

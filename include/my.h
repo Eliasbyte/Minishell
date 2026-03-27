@@ -15,6 +15,7 @@
     #include <sys/types.h>
     #include <sys/wait.h>
     #include <signal.h>
+    #include <fcntl.h>
 
 typedef struct path_s {
     int last_status;
@@ -58,5 +59,11 @@ void print_arg(char **argv);
 int handle_semicolon(path_t *sh);
 int handle_pipe(path_t *sh, char *line);
 void assign_line(path_t *sh, char const *line);
+int handle_redirection(char **args);
+int redirect_append(char *filename);
+int redirect_output(char *file);
+int redirect_input(char *filename);
+int redirect_heredoc(char *delimiter);
+void remove_args(char **args, int index);
 
 #endif

@@ -30,6 +30,18 @@ void print_arg(char **argv)
     }
 }
 
+void remove_args(char **args, int index)
+{
+    int j = index;
+
+    while (args[j + 2]) {
+        args[j] = args[j + 2];
+        j++;
+    }
+    args[j] = NULL;
+    args[j + 1] = NULL;
+}
+
 void free_args(char **args)
 {
     if (!args)

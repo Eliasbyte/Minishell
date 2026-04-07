@@ -65,5 +65,12 @@ int redirect_output(char *file);
 int redirect_input(char *filename);
 int redirect_heredoc(char *delimiter);
 void remove_args(char **args, int index);
+int builtin_setenv(path_t *sh, char **args);
+int print_env(char **env);
+void update_env(path_t *sh, char **new_env, char *new_var, int i);
+char **copy_env(char **env, int size);
+char *create_env_var(char *name, char *value);
+int find_env_index(char **env, char *name);
+int builtin_unsetenv(path_t *sh, char **args);
 
 #endif
